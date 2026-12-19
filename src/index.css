@@ -1,0 +1,138 @@
+@font-face {
+  font-family: 'Bodoni Moda Variable';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda Variable';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Jost Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/jost/files/jost-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/caveat/files/caveat-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/caveat/files/caveat-latin-600-normal.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primitive-ink: #41382f;
+    --primitive-ink-soft: #6e6256;
+    --primitive-paper: #f5f0e4;
+    --primitive-paper-light: #fffaf0;
+    --primitive-paper-deep: #e9dfcc;
+    --primitive-rose: #b9615d;
+    --primitive-rose-soft: #e7c7ba;
+    --primitive-sage: #d9ddc7;
+    --primitive-danger: #a13f3b;
+
+    --background: var(--primitive-paper);
+    --foreground: var(--primitive-ink);
+    --surface: var(--primitive-paper-light);
+    --muted: #776c5f;
+    --accent: var(--primitive-rose);
+    --line: rgb(65 56 47 / 18%);
+    --line-strong: rgb(65 56 47 / 38%);
+
+    --font-editorial: 'Bodoni Moda Variable', 'Times New Roman', serif;
+    --font-notes: 'Jost Variable', 'Trebuchet MS', sans-serif;
+    --font-hand: 'Caveat', cursive;
+    --radius: 0;
+    font-synthesis: none;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--background);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-notes);
+    font-size: 16px;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-image: url('/images/paper.svg');
+    opacity: 0.055;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--primitive-rose-soft);
+    color: var(--primitive-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
