@@ -2005,14 +2005,6 @@
     min-height: max(700px, 100svh);
   }
 
-  .hero-photo-stack {
-    background: #241a12;
-  }
-
-  .hero-photo {
-    object-fit: contain;
-  }
-
   .hero-wash {
     background: linear-gradient(180deg, rgb(47 34 24 / 44%) 0%, rgb(61 42 29 / 22%) 34%, rgb(74 48 31 / 26%) 60%, rgb(52 37 25 / 58%) 100%);
   }
